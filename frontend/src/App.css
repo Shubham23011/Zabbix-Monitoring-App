@@ -1,0 +1,40 @@
+/* Reset page defaults to remove scrollbars */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;        /* ✅ hides scrollbars completely */
+  height: 100%;
+  width: 100%;
+}
+
+/* Styling for heading */
+h1 {
+  font-size: 3rem;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  animation: fadeIn 1s ease-in;
+  color: #ffffff;
+  margin: 0;               /* ensures no extra space */
+}
+
+/* Simple fade-in effect */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top-centered container */
+.container {
+  display: flex;
+  justify-content: flex-start;     /* Aligns to top */
+  align-items: center;     /* ✅ Center horizontally */
+  height: 100vh;               /* Full viewport height */
+  width: 100vw;                /* Full viewport width */
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  flex-direction: column;
+  text-align: center;          /* Centers text horizontally */
+  padding-top: 100px;          /* Space from top */
+  box-sizing: border-box;      /* Ensures padding doesn’t expand size */
+}

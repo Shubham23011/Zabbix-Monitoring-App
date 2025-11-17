@@ -1,0 +1,988 @@
+/* Layout */
+.dashboard-shell {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Left vertical nav */
+.left-nav {
+  width: 280px;
+  min-width: 230px;
+  padding: 20px;
+  border-right: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+
+.nav-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.nav-header h3 { margin:0; font-size: 1.4rem; letter-spacing: 0.6px; }
+.nav-user { font-size: 0.95rem; color: #9ad6ff; opacity: 0.95; }
+
+/* nav item */
+.nav-item {
+  text-align: left;
+  padding: 12px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #e6f7ff;
+  cursor: pointer;
+  transition: background .12s ease, transform .08s ease;
+}
+.nav-item:hover { transform: translateY(-3px); background: rgba(255,255,255,0.02); }
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(0,170,255,0.08), rgba(0,170,255,0.03));
+  border-color: rgba(0,170,255,0.18);
+  box-shadow: 0 8px 28px rgba(0,170,255,0.03);
+}
+.nav-title { font-weight: 700; font-size: 1rem; }
+.nav-desc { font-size: 0.85rem; opacity: 0.85; margin-top:6px; }
+
+/* spacer pushes logout bottom */
+.nav-spacer { flex: 1 1 auto; }
+
+/* Logout button */
+.logout-btn {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #ff6b6b;
+  color: white;
+  cursor: pointer;
+}
+
+/* Main area */
+.main-area {
+  flex: 1 1 auto;
+  padding: 40px 60px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centers content horizontally */
+}
+
+/* Main header */
+.main-header {
+  text-align: center;
+  max-width: 800px; /* keeps title area centered */
+}
+
+.main-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.04);
+}
+
+.main-header .sub {
+  margin-top: 6px;
+  opacity: 0.9;
+  font-size: 1rem;
+}
+
+/* Content panels */
+.main-content {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.content-panel {
+  width: 80%; /* controls box width (reduce this for narrower view) */
+  max-width: 850px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+}
+
+/* Hosts dropdown inside nav item */
+.hosts-dropdown {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px;
+  background: rgba(255,255,255,0.01);
+  border: 1px solid rgba(255,255,255,0.03);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+}
+.hosts-dropdown.open { display: flex; max-height: 420px; overflow:auto; }
+
+/* host item (left list) - keep existing feel but ensure flex layout for caret */
+.host-row { display: block; }
+
+.host-item {
+  background: transparent;
+  border: none;
+  color: #dbeeff;
+  text-align: left;
+  padding: 12px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.host-item:hover { background: rgba(255,255,255,0.02); transform: translateX(4px); }
+.host-item.selected {
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* tiny caret on host row: '>' when closed, 'v' when open */
+.caret-small {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border-right: 2px solid rgba(255,255,255,0.78);
+  border-bottom: 2px solid rgba(255,255,255,0.78);
+  transform: rotate(-45deg); /* ">" */
+  transition: transform 0.18s ease, opacity .12s ease;
+  opacity: 0.9;
+  margin-left: 8px;
+}
+.caret-small.open { transform: rotate(45deg); } /* "v" */
+
+/* inline submenu block (appears directly under its host row) */
+.hosts-submenu-inline {
+  margin-left: 8px; /* slight indent relative to host row */
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 6px;
+  border-left: 1px solid rgba(255,255,255,0.02);
+}
+
+/* submenu item styling */
+.sub-item {
+  background: transparent;
+  border: none;
+  color: #dbeeff;
+  padding: 8px 12px;
+  text-align: left;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sub-item:hover { background: rgba(255,255,255,0.02); transform: translateX(4px); }
+.sub-item.selected { background: linear-gradient(90deg, rgba(0,170,255,0.06), rgba(0,170,255,0.02)); }
+
+/* optional small caret for submenu items if desired */
+.caret-mini {
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid rgba(255,255,255,0.7);
+  border-bottom: 2px solid rgba(255,255,255,0.7);
+  transform: rotate(-45deg);
+  transition: transform .12s ease, opacity .12s ease;
+  opacity: .85;
+}
+.caret-mini.open { transform: rotate(45deg); }
+
+/* hosts footer */
+.hosts-footer { margin-top: 10px; display:flex; justify-content:flex-end; }
+.host-clear {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #ffb3b3;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* small tweak to make nav btn appearance consistent */
+.nav-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+}
+
+/* Align caret to the right of Dashboard text */
+.nav-btn-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* caret that looks like ">" when closed and "v" when open */
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  border-right: 2px solid rgba(255, 255, 255, 0.8);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+  transform: rotate(-45deg); /* this shows as ">" */
+  transition: transform 0.2s ease;
+}
+
+.caret.open {
+  transform: rotate(45deg); /* this shows as "v" */
+}
+
+/* hosts list + submenu layout */
+.hosts-list { display:flex; flex-direction:column; gap:6px; }
+
+/* submenu items (fallback / alternate layout) */
+.hosts-submenu {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-top:8px;
+  padding-top:8px;
+  border-top: 1px dashed rgba(255,255,255,0.03);
+}
+
+/* submenu items (alternate style) */
+.sub-item {
+  background: transparent;
+  border: none;
+  color: #dbeeff;
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight:600;
+}
+.sub-item:hover { background: rgba(255,255,255,0.02); transform: translateX(4px); }
+
+/* ensure hosts-dropdown scroll area is comfortable */
+.hosts-dropdown { max-height: 420px; overflow:auto; padding:10px; }
+
+/* small spacing for hosts footer */
+.hosts-footer { margin-top: 10px; display:flex; justify-content:flex-end; }
+
+/* Remove caret arrow for Unsupported Items */
+.sub-item.no-caret .caret-mini,
+.host-item.no-caret .caret-small,
+.nav-item.no-caret .caret {
+  display: none !important;
+}
+
+/* Unsupported items table */
+.table-container {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  color: #e6f7ff;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: left;
+}
+
+.data-table th {
+  background: rgba(0, 170, 255, 0.08);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.data-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.host-block {
+  margin-bottom: 30px;
+}
+
+.unsupported-section h4 {
+  margin-top: 12px;
+  margin-bottom: 10px;
+  color: #9ad6ff;
+}
+
+/* Filters for unsupported items */
+.filter-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0 20px 0;
+  align-items: center;
+}
+
+.filter-box label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #9ad6ff;
+}
+
+.filter-box input {
+  padding: 8px 10px;
+  margin-top: 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: #e6f7ff;
+  outline: none;
+}
+
+.filter-box button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #00aaff;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.filter-box button:hover {
+  background: #0090e0;
+}
+
+.error-text {
+  color: #ff6b6b;
+  margin-top: 6px;
+  font-weight: 600;
+}
+/* ========== Reporting panel: wider and compact heading ========== */
+.content-panel.reporting-panel {
+  width: 90%;
+  max-width: 1100px; /* wider so table has room */
+  padding: 28px;
+}
+
+/* compact heading style */
+.reporting-title {
+  margin: 0 0 14px 0;
+  font-size: 1.6rem;
+}
+
+/* filter layout: align inputs and button on same row */
+.filter-box.aligned {
+  display: flex;
+  align-items: flex-end; /* aligns labels/inputs and button baseline */
+  gap: 16px;
+  margin: 12px 0 20px 0;
+  flex-wrap: wrap;
+}
+
+/* label and input together */
+.filter-label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  color: #9ad6ff;
+  min-width: 260px;
+}
+
+.filter-label span {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+.filter-label input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: #e6f7ff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* group for actions so button can be positioned precisely */
+.filter-actions {
+  display: flex;
+  align-items: center;
+  margin:0;
+  /* margin-bottom: 6px; keeps button aligned to inputs' baseline */
+}
+
+.fetch-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(180deg,#00aaff,#0090e0);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+}
+
+.fetch-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* make table container broader */
+.table-container.wide {
+  margin-top: 18px;
+  overflow-x: auto;
+  width: 100%;
+}
+
+/* table styling improvements for wider layout */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  color: #e6f7ff;
+  table-layout: auto;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* allow long text to wrap nicely */
+.wrap-cell {
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* header style */
+.data-table th {
+  background: rgba(0, 170, 255, 0.06);
+  font-weight: 700;
+}
+
+/* host-name spacing */
+.host-name {
+  margin: 12px 0;
+  color: #9ad6ff;
+}
+
+/* collapsible host header */
+.host-header:hover {
+  background: rgba(255,255,255,0.05);
+  transform: translateX(2px);
+  transition: all 0.2s ease;
+}
+
+.unsupported-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  color: #9ad6ff;
+}
+
+
+/* small responsive tweak */
+@media (max-width: 900px) {
+  .content-panel.reporting-panel { padding: 18px; width: 96%; max-width: 960px; }
+  .filter-label { min-width: 180px; }
+  .fetch-btn {
+    padding: 0 12px;
+    height:40px;
+    min-width:180px;
+  }
+}
+/* ---- filter alignment fix ---- */
+.filter-box.aligned {
+  display: flex;
+  gap: 16px;
+  margin: 12px 0 20px 0;
+  flex-wrap: wrap;
+  align-items: flex-end; /* keep aligning containers to bottom */
+}
+
+/* label container: make it a column but push input to bottom */
+.filter-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* << important: input sits at bottom of label */
+  font-weight: 600;
+  color: #9ad6ff;
+  min-width: 260px;
+  box-sizing: border-box;
+}
+
+/* small label text above input */
+.filter-label span {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  line-height: 1;
+}
+
+/* force inputs to fixed height (same as button) and consistent box-sizing */
+.filter-label input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: #e6f7ff;
+  height: 44px;           /* exact height to match button */
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* align button container to bottom as well */
+.filter-actions {
+  display: flex;
+  align-items: center;    /* centers inside the fixed height box below */
+  height: 44px;           /* match the input height so vertical centers align */
+}
+
+/* button: match input height and center label */
+.fetch-btn {
+  padding: 0 16px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(180deg, #00aaff, #0090e0);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  height: 44px;           /* match input */
+  min-width: 260px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+}
+
+.fetch-btn:hover {
+  background: #00b8ff;
+}
+
+.fetch-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+
+/* ===== Unified caret style for Dashboard and CH-isenselite06 ===== */
+
+/* Caret container for main and sub-level dropdowns */
+.caret,
+.caret-small {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  border-right: 2px solid rgba(255, 255, 255, 0.8);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+  transform: rotate(-45deg); /* ▶ arrow by default */
+  transition: transform 0.2s ease, opacity 0.15s ease;
+  opacity: 0.9;
+}
+
+/* Rotate caret when open (down arrow ▼) */
+.caret.open,
+.caret-small.open {
+  transform: rotate(45deg);
+}
+
+/* Ensure caret sits at right edge just like Dashboard */
+.host-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 12px 10px;
+  border-radius: 8px;
+  color: #dbeeff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.host-item.selected {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Submenu inline items styling */
+.hosts-submenu-inline {
+  margin-left: 14px; /* slight indent for nested list */
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Export button styling */
+.export-btn {
+  background: linear-gradient(180deg, #2b8cff, #0077d9);
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+}
+
+.export-btn:hover { filter: brightness(1.05); }
+
+/* Total count display */
+.unsupported-summary {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #9ad6ff;
+  margin-bottom: 10px;
+  text-align: right;
+}
+
+/* ===== Host Creation (Step 1) — layout & polish, no color changes =====
+   Paste at end of Dashboard.css
+   - Does NOT override existing background gradients or color palette
+   - Improves spacing, sizing, focus, and control layout
+*/
+
+/* increase breathing room for creation screens (keeps background intact) */
+.content-panel {
+  padding: 36px 42px;            /* slightly larger padding for focus */
+  border-radius: 14px;          /* gentle rounding, matches visual language */
+  /* do NOT change background so colors remain identical */
+  box-shadow: 0 12px 36px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* Step title */
+.content-panel h3 {
+  font-size: 1.45rem;
+  margin: 0 0 18px 0;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+/* stronger label style for the select and small text (uses existing color tokens) */
+.content-panel label > span,
+.content-panel .filter-label span {
+  display: block;
+  color: #9ad6ff; /* unchanged color from your theme */
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+/* modernized select control without changing palette */
+.content-panel select {
+  width: 360px;
+  max-width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color: #e6f7ff;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(2,8,22,0.45);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: transform .06s ease, box-shadow .12s ease;
+  padding-right: 44px; /* room for caret */
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(255,255,255,0.85) 50%),
+    linear-gradient(135deg, rgba(255,255,255,0.85) 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(1em + 2px), calc(100% - 15px) calc(1em + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* lift on hover/focus for select */
+.content-panel select:hover,
+.content-panel select:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(2,8,22,0.55);
+  border-color: rgba(0,170,255,0.12);
+}
+
+/* default port display (keeps color scheme) */
+.content-panel .default-port {
+  margin-top: 12px;
+  color: #cfefff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* actions row alignment */
+.content-panel .action-row {
+  margin-top: 22px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* NEXT button: more prominent while keeping original gradient */
+.content-panel .fetch-btn {
+  /* keep the same gradient you already use */
+  background: linear-gradient(180deg,#00aaff,#0090e0);
+  color: #fff;
+  padding: 12px 28px;
+  height: 48px;
+  border-radius: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.36);
+  border: none;
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s ease;
+}
+
+/* subtle interaction */
+.content-panel .fetch-btn:hover { transform: translateY(-3px); filter: brightness(1.02); }
+.content-panel .fetch-btn:active { transform: translateY(0); filter: brightness(0.98); }
+
+/* secondary / reset button */
+.content-panel .host-clear {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #ffb3b3;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+/* keep inputs consistent with existing styles but improve sizing */
+.content-panel .filter-label input,
+.content-panel input[type="text"],
+.content-panel input[type="file"] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: #e6f7ff;
+  height: 44px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* parsed CSV table: slightly tighter and more legible */
+.content-panel .data-table th,
+.content-panel .data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: middle;
+  font-size: 0.92rem;
+}
+
+/* subtle row fade for invalid CSV rows */
+.content-panel .data-table tbody tr[style*="opacity: 0.6"] td {
+  opacity: 0.8;
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  .content-panel { padding: 26px; }
+  .content-panel h3 { font-size: 1.3rem; }
+  .content-panel select { width: 100%; padding: 10px 12px; }
+  .content-panel .action-row { flex-direction: column; gap: 10px; align-items: stretch; }
+  .content-panel .fetch-btn { width: 100%; }
+}
+
+/* Accessibility: stronger focus outlines (does not change colors) */
+.content-panel select:focus,
+.content-panel .fetch-btn:focus,
+.content-panel input:focus {
+  outline: 3px solid rgba(0,170,255,0.12);
+  outline-offset: 3px;
+}
+
+/* Make native select dropdown options dark to match the theme */
+
+/* Ensure the select itself looks consistent (you already have similar rules) */
+.content-panel select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color: #e6f7ff;
+}
+
+/* Try to style the options for most desktop browsers */
+.content-panel select option {
+  background-color: rgba(12,16,24,0.98); /* dark background for options */
+  color: #e6f7ff;                         /* light text */
+  padding: 6px 8px;
+}
+
+/* Hover / selected states inside the native popup (supported by many desktop browsers) */
+.content-panel select option:hover,
+.content-panel select option:focus {
+  background-color: rgba(0,170,255,0.12); /* subtle highlight */
+  color: #e6f7ff;
+}
+
+/* Windows / Chromium: try forcing dark popup on focused select */
+.content-panel select:focus::-ms-expand { display: none; } /* hide IE arrow */
+.content-panel select:-webkit-autofill,
+.content-panel select::-webkit-calendar-picker-indicator { opacity: 1; }
+
+/* Firefox: prevent weird blue focus text fallback (keeps color visible) */
+@-moz-document url-prefix() {
+  .content-panel select:-moz-focusring { color: transparent; text-shadow: 0 0 0 #e6f7ff; }
+}
+
+/* If you want a perfectly-styled cross-browser dropdown, replace native select with a custom component:
+   - hide the <select> (visually) but keep it for form semantics, or
+   - build a controlled div/ul dropdown in React so you have full control over option styles and scroll
+*/
+
+/* =========================
+   Custom caret + select polish (append to end of Dashboard.css)
+   - keeps your existing colors/backgrounds
+   - draws a caret over the select so it's consistent across browsers
+   ========================= */
+
+.select-wrap {
+  position: relative;
+  display: inline-block;
+  width: 360px;         /* keep same width as your select rules */
+  max-width: 100%;
+}
+
+/* ensure select fills wrapper and existing styles still apply */
+.select-wrap select {
+  width: 100%;
+  padding-right: 44px;  /* room for caret */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+/* caret drawn using borders (triangle) via ::after */
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 14px;                /* distance from right edge */
+  top: 50%;
+  transform: translateY(-50%) rotate(0deg);
+  width: 0;
+  height: 0;
+  pointer-events: none;       /* let clicks go through to select */
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid rgba(255,255,255,0.88); /* caret color uses your theme white */
+  opacity: 0.95;
+  transition: transform .18s ease;
+}
+
+/* small hover lift for caret */
+.select-wrap:hover::after { transform: translateY(-50%) translateY(-2px); }
+
+/* rotate caret when select is focused (gives visual "open" affordance) */
+.select-wrap:focus-within::after { transform: translateY(-50%) rotate(180deg); }
+
+/* small responsive tweak */
+@media (max-width: 740px) {
+  .select-wrap { width: 100%; }
+}
+
+/* Wrapper row for Type + Monitored By */
+.step1-select-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+/* Select wrapper */
+.select-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Widths */
+.select-wrap.type {
+  width: 320px;
+}
+
+.select-wrap.monitored {
+  width: 320px;
+}
+
+/* Label above selects */
+.select-label {
+  color: #9ad6ff;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* Select styles (same as Type of Host) */
+.select-wrap select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color: #e6f7ff;
+  font-weight: 700;
+  appearance: none;
+  cursor: pointer;
+  padding-right: 40px;
+  box-shadow: 0 6px 18px rgba(2,8,22,0.45);
+  transition: 0.1s ease-in-out;
+}
+
+/* Hover / Focus effects */
+.select-wrap select:hover,
+.select-wrap select:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+  border-color: rgba(0,170,255,0.15);
+}
+
+/* Custom caret (triangle) */
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 48px; 
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid rgba(255,255,255,0.85);
+  pointer-events: none;
+}
+
+/* Focus rotates caret */
+.select-wrap:focus-within::after {
+  transform: rotate(180deg);
+}
+
+
+
+

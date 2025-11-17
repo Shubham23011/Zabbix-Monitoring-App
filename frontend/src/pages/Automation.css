@@ -1,0 +1,209 @@
+/* Automation.css
+   Styles specific to the Automation / Host Onboarding flow.
+   Keep this file small & focused so Dashboard.css stays generic.
+*/
+
+/* --- Container & panel (keeps visual parity with main dashboard) --- */
+.content-panel {
+  width: 80%;
+  max-width: 900px;
+  padding: 36px 42px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.02);
+  color: #e6f7ff;
+  box-sizing: border-box;
+}
+
+/* Page title */
+.content-panel h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.45rem;
+  color: #eaf8ff;
+}
+
+/* Step 1 row (Type + Monitored By) */
+.step1-select-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Select wrapper — controls width and caret */
+.select-wrap {
+  position: relative;
+  width: 360px;
+  max-width: 100%;
+  display: inline-block;
+}
+
+/* Label shown above select */
+.select-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #9ad6ff;
+  font-size: 0.95rem;
+}
+
+/* Native select styling tuned to theme */
+.select-wrap select,
+.content-panel select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color: #e6f7ff;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(2,8,22,0.45);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  padding-right: 44px; /* room for caret */
+  box-sizing: border-box;
+}
+
+/* Small triangular caret drawn via pseudoelement on wrapper */
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%) rotate(0deg);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid rgba(255,255,255,0.88);
+  opacity: 0.95;
+  transition: transform .18s ease;
+}
+
+/* Visual affordance when select is focused */
+.select-wrap:focus-within::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Small responsive behavior */
+@media (max-width: 740px) {
+  .select-wrap { width: 100%; }
+  .step1-select-row { gap: 10px; }
+}
+
+/* --- Inline proxy name input (appears in step 1 and step 2) --- */
+.filter-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-weight: 600;
+  color: #9ad6ff;
+  min-width: 320px;
+  box-sizing: border-box;
+  margin-bottom: 6px;
+}
+
+.filter-label span {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  line-height: 1;
+}
+
+.filter-label input,
+.content-panel input[type="text"],
+.content-panel input[type="file"] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: #e6f7ff;
+  height: 44px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* --- Buttons --- */
+.fetch-btn {
+  padding: 12px 28px;
+  height: 48px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(180deg,#00aaff,#0090e0);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.36);
+  transition: transform .12s ease, filter .12s ease;
+}
+
+.fetch-btn:hover { transform: translateY(-3px); filter: brightness(1.02); }
+.fetch-btn:active { transform: translateY(0); filter: brightness(0.98); }
+
+.host-clear {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #ffb3b3;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* --- CSV preview table --- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  color: #e6f7ff;
+  table-layout: auto;
+}
+
+.data-table th, .data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  background: rgba(0, 170, 255, 0.06);
+  font-weight: 700;
+}
+
+.wrap-cell { white-space: normal; word-break: break-word; }
+
+/* subtle fade for invalid CSV rows */
+.data-table tbody tr[style*="opacity: 0.6"] td { opacity: 0.8; }
+
+/* --- small helpers --- */
+.error-text { color: #ff6b6b; margin-top: 6px; font-weight: 600; }
+.export-btn {
+  background: linear-gradient(180deg, #2b8cff, #0077d9);
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+}
+.export-btn:hover { filter: brightness(1.05); }
+
+/* Accessibility focus outlines */
+.content-panel select:focus,
+.content-panel .fetch-btn:focus,
+.content-panel input:focus {
+  outline: 3px solid rgba(0,170,255,0.12);
+  outline-offset: 3px;
+}
+
+/* Make small screens handle layout */
+@media (max-width: 900px) {
+  .content-panel { width: 96%; padding: 26px; }
+  .filter-label { min-width: 180px; }
+  .fetch-btn { width: 100%; min-width: 0; }
+}
