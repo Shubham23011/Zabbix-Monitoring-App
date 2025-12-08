@@ -18,6 +18,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from passlib.context import CryptContext
+from fastapi import Path
+
 
 # Adjust imports below if your project layout differs
 from . import models, schemas
@@ -32,7 +34,10 @@ models.Base.metadata.create_all(bind=engine)
 app = FastAPI()
 
 # ✅ Allow frontend to connect (adjust origins as needed)
-origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -41,7 +46,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+pwd_context = CryptContext(schemes=["pbkdf2_sha256"], deprecated="auto")
 
 # ✅ Database dependency
 def get_db():
@@ -111,6 +116,40 @@ def login(user: schemas.UserLogin, db: Session = Depends(get_db)):
         raise HTTPException(status_code=401, detail="Invalid username or password")
 
     return {"user": db_user.username}
+
+@app.get("/users", status_code=200)
+def get_all_users(db: Session = Depends(get_db)):
+    users = db.query(models.User).all()
+
+    # Never return password hashes
+    result = [
+        {
+            "id": u.id,
+            "username": u.username,
+            "email": u.email,
+        }
+        for u in users
+    ]
+
+    return {"users": result}
+
+@app.delete("/users/{username}", status_code=200)
+def delete_user(
+    username: str = Path(..., description="Username to delete"),
+    db: Session = Depends(get_db)
+):
+    # Find user
+    user_obj = db.query(models.User).filter(models.User.username == username).first()
+
+    if not user_obj:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    # Delete user
+    db.delete(user_obj)
+    db.commit()
+
+    return {"message": f"User '{username}' deleted successfully"}
+
 
 # ------------------------------
 # Zabbix configuration from env
